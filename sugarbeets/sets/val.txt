@@ -1,0 +1,12 @@
+0004_weed
+0009_weed
+0013_crop
+0027_weed
+0034_crop
+0038_crop
+0039_weed
+0044_weed
+0057_weed
+0059_weed
+0060_weed
+0062_weed
