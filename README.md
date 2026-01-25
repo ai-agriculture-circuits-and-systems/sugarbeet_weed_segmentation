@@ -1,22 +1,34 @@
 # Sugarbeet Weed Segmentation Dataset
 
-[![License](https://img.shields.io/badge/license-Unknown-lightgrey.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)]()
+[![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-green?logo=creativecommons&logoColor=white)](https://creativecommons.org/licenses/by-nc/4.0/)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue?logo=semver&logoColor=white)](https://github.com/ai-agriculture-circuits-and-systems/sugarbeet_weed_segmentation)
+[![GitHub stars](https://img.shields.io/github/stars/ai-agriculture-circuits-and-systems/sugarbeet_weed_segmentation?style=flat&logo=github&label=Stars&color=orange&labelColor=orange&logoColor=white)](https://github.com/ai-agriculture-circuits-and-systems/sugarbeet_weed_segmentation)
+[![GitHub forks](https://img.shields.io/github/forks/ai-agriculture-circuits-and-systems/sugarbeet_weed_segmentation?style=flat&logo=github&label=Forks&color=yellow&labelColor=yellow&logoColor=white)](https://github.com/ai-agriculture-circuits-and-systems/sugarbeet_weed_segmentation)
+[![GitHub watchers](https://img.shields.io/github/watchers/ai-agriculture-circuits-and-systems/sugarbeet_weed_segmentation?style=flat&logo=github&label=Watchers&color=cyan&labelColor=cyan&logoColor=white)](https://github.com/ai-agriculture-circuits-and-systems/sugarbeet_weed_segmentation)
+[![GitHub issues](https://img.shields.io/github/issues/ai-agriculture-circuits-and-systems/sugarbeet_weed_segmentation?style=flat&logo=github&label=Issues&color=red&labelColor=red&logoColor=white)](https://github.com/ai-agriculture-circuits-and-systems/sugarbeet_weed_segmentation/issues)
+[![GitHub pull requests](https://img.shields.io/github/issues-pr/ai-agriculture-circuits-and-systems/sugarbeet_weed_segmentation?style=flat&logo=github&label=PRs&color=lime&labelColor=lime&logoColor=white)](https://github.com/ai-agriculture-circuits-and-systems/sugarbeet_weed_segmentation/pulls)
+[![GitHub contributors](https://img.shields.io/github/contributors/ai-agriculture-circuits-and-systems/sugarbeet_weed_segmentation?style=flat&logo=github&label=Contributors&color=purple&labelColor=purple&logoColor=white)](https://github.com/ai-agriculture-circuits-and-systems/sugarbeet_weed_segmentation/graphs/contributors)
+[![GitHub last commit](https://img.shields.io/github/last-commit/ai-agriculture-circuits-and-systems/sugarbeet_weed_segmentation?style=flat&logo=github&label=Last%20Commit&color=gray&labelColor=gray&logoColor=white)](https://github.com/ai-agriculture-circuits-and-systems/sugarbeet_weed_segmentation/commits)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.xxxxx-indigo?logo=doi&logoColor=white)](https://doi.org/10.5281/zenodo.xxxxx)
 
 A multispectral semantic segmentation dataset for sugar beet and weed classification using aerial imagery from micro aerial vehicles (MAVs).
 
-**Project page**: `https://github.com/inkyusa/weedNet`
+- **Project page**: `https://github.com/inkyusa/weedNet`
+- **Original paper**: `http://ieeexplore.ieee.org/document/8115245`
+- **Dataset repository**: `https://github.com/ai-agriculture-circuits-and-systems/sugarbeet_weed_segmentation`
 
 ## TL;DR
 
-- **Task**: Semantic segmentation
-- **Modality**: Multispectral (Red, NIR, NDVI)
-- **Platform**: Aerial (MAV/UAV)
+- **Task**: Segmentation
+- **Modality**: Multispectral
+- **Platform**: UAV
 - **Real/Synthetic**: Real
-- **Images**: 155 images (sugarbeet and weed crops)
+- **Images**: 155 labeled images
+- **Classes**: 3 classes (background, sugarbeet, weed)
 - **Resolution**: Variable (~1469×1008 pixels)
-- **Annotations**: Segmentation masks (indexed PNG with class IDs: 0=background, 1=sugarbeet, 2=weed)
-- **License**: CC BY-NC 4.0 (Creative Commons Attribution-NonCommercial 4.0)
+- **Annotations**: COCO JSON (bounding boxes), PNG segmentation masks
+- **Total annotations**: 50,649 (train: 29,424, val: 3,577, test: 17,648)
+- **License**: CC BY-NC 4.0 (see LICENSE)
 - **Citation**: See below
 
 ## Table of Contents
@@ -37,11 +49,9 @@ A multispectral semantic segmentation dataset for sugar beet and weed classifica
 
 ## Download
 
-**Original dataset**: `https://github.com/inkyusa/weedNet`
-
-This repo hosts structure and conversion scripts only; place the downloaded folders under this directory.
-
-**Local license file**: See `LICENSE` file (if available) or check original dataset terms.
+- **Original dataset**: `https://github.com/inkyusa/weedNet`
+- **This repository**: Hosts structure and conversion scripts only; place the downloaded folders under this directory.
+- **Local license file**: See `LICENSE` (CC BY-NC 4.0).
 
 ## Dataset Structure
 
@@ -112,74 +122,25 @@ sugarbeet_weed_segmentation/
 
 ## Annotation Schema
 
-### CSV Format
+- **CSV format** (stored under `sugarbeets/csv/{image_name}.csv`):
+  - Format: `#item,x,y,width,height,label`
+  - Coordinates use the top-left corner as origin (0, 0)
+  - Units are in pixels
+  - Bounding box format: `[x, y, width, height]`
+  - Label: `1` = sugarbeet, `2` = weed
 
-Each image has a corresponding CSV file in `sugarbeets/csv/` with bounding box annotations:
+- **COCO format** (generated):
+  - Generated using the provided conversion script
+  - Follows standard COCO annotation format with images, annotations, and categories
+  - Bounding boxes in `[x, y, width, height]` format
 
-```csv
-#item,x,y,width,height,label
-0,107.37,48.42,22.0,22.0,1
-1,233.16,217.37,24.0,24.0,2
-```
+- **Segmentation masks**: Pixel-level segmentation masks stored in `sugarbeets/segmentations/` as indexed PNG files
+  - Format: Indexed PNG
+  - Pixel value 0: Background
+  - Pixel value 1: Sugarbeet
+  - Pixel value 2: Weed
 
-- **Coordinates**: `x, y` = top-left corner (pixels)
-- **Dimensions**: `width, height` = bounding box size (pixels)
-- **Labels**: `1` = sugarbeet, `2` = weed
-
-### Segmentation Masks
-
-Segmentation masks are stored in `sugarbeets/segmentations/` as indexed PNG files:
-- **Pixel value 0**: Background
-- **Pixel value 1**: Sugarbeet
-- **Pixel value 2**: Weed
-
-### Label Map
-
-The `sugarbeets/labelmap.json` file defines the class mapping:
-
-```json
-[
-  {"object_id": 0, "label_id": 0, "keyboard_shortcut": "0", "object_name": "background"},
-  {"object_id": 1, "label_id": 1, "keyboard_shortcut": "1", "object_name": "sugarbeet"},
-  {"object_id": 2, "label_id": 2, "keyboard_shortcut": "2", "object_name": "weed"}
-]
-```
-
-### COCO Format
-
-COCO format JSON files are generated in `annotations/` directory:
-
-```json
-{
-  "info": {
-    "year": 2018,
-    "version": "1.0.0",
-    "description": "Sugarbeet Weed Segmentation sugarbeets train split"
-  },
-  "images": [
-    {
-      "id": 1,
-      "file_name": "sugarbeets/images/0000_crop.png",
-      "width": 1469,
-      "height": 1008
-    }
-  ],
-  "annotations": [
-    {
-      "id": 1,
-      "image_id": 1,
-      "category_id": 1,
-      "bbox": [x, y, width, height],
-      "area": width * height,
-      "iscrowd": 0
-    }
-  ],
-  "categories": [
-    {"id": 1, "name": "sugarbeet", "supercategory": "crop"},
-    {"id": 2, "name": "weed", "supercategory": "weed"}
-  ]
-}
-```
+- **Label maps**: Label mapping defined in `sugarbeets/labelmap.json` (background, sugarbeet, weed)
 
 ## Stats and Splits
 
@@ -196,37 +157,42 @@ Splits provided via `sugarbeets/sets/*.txt`. You may define your own splits by e
 
 ## Quick Start
 
-### Load COCO Format Annotations
+### Using COCO API
 
 ```python
 from pycocotools.coco import COCO
-import matplotlib.pyplot as plt
+import json
 from PIL import Image
 
-# Load annotations
+# Load COCO annotations
 coco = COCO('annotations/sugarbeets_instances_train.json')
 
-# Get image IDs
+# Get all image IDs
 img_ids = coco.getImgIds()
-print(f"Number of images: {len(img_ids)}")
+print(f"Total images: {len(img_ids)}")
 
-# Load first image
+# Get all category IDs
+cat_ids = coco.getCatIds()
+categories = [coco.loadCats([id])[0]['name'] for id in cat_ids]
+print(f"Categories: {categories}")
+
+# Load a specific image and its annotations
 img_id = img_ids[0]
 img_info = coco.loadImgs([img_id])[0]
-img_path = img_info['file_name']
-
-# Load annotations for this image
 ann_ids = coco.getAnnIds(imgIds=[img_id])
 anns = coco.loadAnns(ann_ids)
 
-# Display image with annotations
-img = Image.open(img_path)
-plt.imshow(img)
-coco.showAnns(anns)
-plt.show()
+print(f"Image: {img_info['file_name']}")
+print(f"Size: {img_info['width']}x{img_info['height']}")
+print(f"Annotations: {len(anns)}")
+
+# Load segmentation mask
+mask_path = f"sugarbeets/segmentations/{img_info['file_name'].split('/')[-1]}"
+mask = Image.open(mask_path)
+print(f"Mask size: {mask.size}")
 ```
 
-### Convert to COCO Format
+### Converting to COCO format
 
 If you need to regenerate COCO annotations from CSV files:
 
@@ -238,11 +204,10 @@ python scripts/convert_to_coco.py --root . --out annotations \
 ### Dependencies
 
 **Required**:
-- Python 3.6+
-- Pillow (PIL) >= 9.5
+- `Pillow>=9.5` (for image processing)
 
-**Optional** (for COCO API):
-- pycocotools >= 2.0.7
+**Optional**:
+- `pycocotools>=2.0.7` (for COCO API)
 
 Install with:
 ```bash
@@ -251,17 +216,10 @@ pip install -r requirements.txt
 
 ## Evaluation and Baselines
 
-### Metrics
-
-- **Semantic Segmentation**: Pixel accuracy, mean IoU (mIoU), per-class IoU
-- **Object Detection**: mAP@[.50:.95] (if using bounding boxes)
-
-### Reference Results
-
-Original paper results (from [Sa et al., 2018](http://ieeexplore.ieee.org/document/8115245)):
-- SegNet-based architecture for dense semantic weed classification
-- Multispectral input (Red, NIR, NDVI channels)
-- Evaluation on test set with pixel-level accuracy
+- **Primary metric**: 
+  - Segmentation: mIoU (mean Intersection over Union), Pixel Accuracy, Dice Coefficient
+  - Detection: mAP@[.50:.95] (mean Average Precision)
+- **Baseline results**: See original paper (Sa et al., 2018) for SegNet-based architecture results with multispectral input (Red, NIR, NDVI channels)
 
 ## Datasheet (Data Card)
 
@@ -271,16 +229,16 @@ This dataset was created to support research on automated weed detection and sel
 
 ### Composition
 
-- **Image Types**: Multispectral aerial images (Red, NIR, NDVI channels)
-- **Classes**: Background (0), Sugarbeet (1), Weed (2)
-- **Image Sources**: Aerial imagery captured using MAV/UAV platforms
-- **Annotation Format**: Segmentation masks (indexed PNG) and bounding boxes (CSV)
+The dataset consists of:
+- **Image types**: Multispectral aerial images (Red, NIR, NDVI channels)
+- **Categories**: 3 classes (background, sugarbeet, weed)
+- **Annotation format**: Segmentation masks (indexed PNG) and bounding boxes (CSV/COCO JSON)
 
 ### Collection Process
 
-- Images captured using multispectral cameras mounted on micro aerial vehicles
-- Annotations created manually with pixel-level segmentation masks
-- Training and test sets provided by original authors
+- **Source**: Images captured using multispectral cameras mounted on micro aerial vehicles
+- **Annotation tool**: Manual annotation with pixel-level segmentation masks
+- **Validation**: Training and test sets provided by original authors
 
 ### Preprocessing
 
@@ -290,36 +248,31 @@ This dataset was created to support research on automated weed detection and sel
 
 ### Distribution
 
-- Original dataset: `https://github.com/inkyusa/weedNet`
-- This repository: Standardized structure and conversion utilities
+- Dataset is distributed under CC BY-NC 4.0 license
+- Original source: `https://github.com/inkyusa/weedNet`
+- This repository provides standardized structure and conversion utilities
 
 ### Maintenance
 
-- Original dataset maintained by weedNet authors
-- This standardized structure maintained separately
+- Dataset structure has been standardized according to the dataset structure specification
+- COCO format annotations are generated from CSV files using the provided conversion script
 
 ## Known Issues and Caveats
 
 1. **Coordinate System**: All coordinates use top-left origin (0,0) with pixel units
-2. **File Naming**: Original dataset uses modality-specific naming (e.g., `0000_red_crop.png`). Standardized structure removes modality prefix.
+2. **File Naming Convention**: Original dataset uses modality-specific naming (e.g., `0000_red_crop.png`). Standardized structure removes modality prefix.
 3. **Segmentation Format**: Segmentation masks use indexed PNG format with class IDs (0, 1, 2) rather than RGB values
 4. **Test Annotations**: Test set annotations are combined (single file per image) while training annotations are split by crop/weed type
-5. **Image Sizes**: Images have variable dimensions (~1469×1008 pixels)
-6. **License**: Original dataset license is unclear; check original repository for terms
+5. **Variable Image Sizes**: Images have variable dimensions (~1469×1008 pixels)
+6. **License**: Dataset licensed under CC BY-NC 4.0 (non-commercial use only)
 
 ## License
 
-**License**: CC BY-NC 4.0 (Creative Commons Attribution-NonCommercial 4.0 International)
+This dataset is licensed under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
 
-This dataset is licensed under the Creative Commons Attribution-NonCommercial 4.0 International Public License. See the `LICENSE` file for the full license text.
+Check the original dataset terms and cite appropriately.
 
-**Key points**:
-- You may use, share, and adapt this dataset for **non-commercial purposes only**
-- You must provide **attribution** to the original authors
-- You must indicate if you modified the material
-- You must include a link to the license
-
-For commercial use, please contact the original dataset authors or check the original repository (`https://github.com/inkyusa/weedNet`) for terms.
+See `LICENSE` file for full license text.
 
 ## Citation
 
@@ -340,15 +293,10 @@ If you use this dataset, please cite the original paper:
 
 ## Changelog
 
-- **V1.0.0**: Initial standardized structure and COCO conversion utility
-  - Reorganized dataset to follow standard structure specification
-  - Created CSV and JSON annotations from segmentation masks
-  - Generated COCO format annotations
-  - Added conversion scripts and documentation
+- **V1.0.0** (2025): Initial standardized structure and COCO conversion utility
 
 ## Contact
 
-- **Maintainers**: Dataset structure maintainers
-- **Original Authors**: 
-  - Inkyu Sa, Zetao Chen, Marija Popović, Raghav Khanna, Frank Liebisch, Juan Nieto, Roland Siegwart
+- **Maintainers**: Open to contributions via issue tracker
+- **Original authors**: Inkyu Sa, Zetao Chen, Marija Popović, Raghav Khanna, Frank Liebisch, Juan Nieto, Roland Siegwart
 - **Source**: `https://github.com/inkyusa/weedNet`
